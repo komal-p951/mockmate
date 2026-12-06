@@ -73,3 +73,25 @@ export const loginUser = async (req, res) => {
     return res.status(httpStatus.UNAUTHORIZED).json({ message: error.message });
   }
 };
+
+export const logoutUser = async(req,res) => {
+  try {
+    
+    const { id } = req.params;
+    const user = await User.findById(id);
+
+    if (!user) {
+      return res
+        .status(httpStatus.NOT_FOUND)
+        .json({ message: "user not found" });
+    }
+
+    user.token = "";
+    await user.save();
+    return res.json({message:"user logout successfully!"});
+  } catch (error) {
+    return res.status(httpStatus.UNAUTHORIZED).json({ message: error.message });
+  }
+}
+
+// export const 

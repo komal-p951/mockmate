@@ -10,9 +10,9 @@ const mongourl = process.env.MONGOURL;
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/api/user', userRouters)
+app.use('/api/auth', userRouters)
 
-app.get("/health", (req,res) => {
+app.get("/api/health", (req,res) => {
     res.send("app is working")
 })
 

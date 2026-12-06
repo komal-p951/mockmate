@@ -27,11 +27,6 @@ const userSchema = new mongoose.Schema({
         enum: ["user", "admin"],
         default: "user"
     },
-    experienceLevel: {
-      type: String,
-      enum: ["Fresher", "Junior", "Mid", "Senior"],
-      default: "Fresher",
-    },
     token:{
         type:String,
     }
